@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home — Aurellia Fricila Andita</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── HERO ── */
+        .hero {
+            min-height: calc(100vh - var(--nav-h));
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            padding: 80px 80px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; top: -120px; right: -120px;
+            width: 520px; height: 520px; border-radius: 50%;
+            background: radial-gradient(circle, var(--p100) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-text { position: relative; z-index: 1; }
+
+        .hero-greeting {
+            font-size: 12px; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--p400); margin-bottom: 16px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards;
+        }
+        .hero-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 62px; font-weight: 600;
+            color: var(--p900); line-height: 1.05;
+            margin-bottom: 18px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.25s forwards;
+        }
+        .hero-name em { font-style: italic; color: var(--p400); }
+        .hero-nim {
+            font-size: 13px; font-weight: 400;
+            color: var(--gray-400); letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.35s forwards;
+        }
+        .hero-sub {
+            font-size: 15px; font-weight: 300;
+            color: var(--gray-400); line-height: 1.85;
+            margin-bottom: 36px; max-width: 420px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.45s forwards;
+        }
+        .hero-btns {
+            display: flex; gap: 12px; flex-wrap: wrap;
+            opacity: 0; animation: fadeUp 0.6s ease 0.55s forwards;
+        }
+
+        /* ── HERO VISUAL ── */
+        .hero-visual {
+            display: flex; justify-content: center; align-items: center;
+            position: relative; z-index: 1;
+            opacity: 0; animation: fadeIn 0.9s ease 0.5s forwards;
+        }
+        .avatar-wrap { position: relative; width: 340px; height: 340px; }
+        .avatar-bg {
+            position: absolute; inset: 0;
+            border-radius: 42% 58% 54% 46% / 46% 44% 56% 54%;
+            background: linear-gradient(135deg, var(--p200), var(--p400));
+            animation: morphBlob 8s ease-in-out infinite;
+        }
+        .avatar-photo {
+            position: absolute; inset: 14px;
+            border-radius: 42% 58% 54% 46% / 46% 44% 56% 54%;
+            background: var(--p300);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 80px; font-weight: 600; color: white;
+            overflow: hidden;
+            animation: morphBlob 8s ease-in-out infinite;
+        }
+        .avatar-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+        .float-badge {
+            position: absolute;
+            background: white; border: 1px solid var(--p100);
+            border-radius: 14px; padding: 10px 16px;
+            box-shadow: 0 6px 24px rgba(94,85,199,0.13);
+            font-size: 12px; font-weight: 500; color: var(--p800);
+            white-space: nowrap;
+        }
+        .badge-1 { bottom: 10px; left: -10px; }
+        .badge-2 { top: 20px; right: -20px; }
+
+        /* ── STATS STRIP ── */
+        .stats-strip {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            background: white;
+            border-top: 1px solid var(--p100);
+            border-bottom: 1px solid var(--p100);
+        }
+        .stat-item {
+            padding: 36px 48px;
+            border-right: 1px solid var(--p100);
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px; font-weight: 600;
+            color: var(--p400); line-height: 1;
+            margin-bottom: 6px;
+        }
+        .stat-label { font-size: 13px; font-weight: 300; color: var(--gray-400); }
+
+        /* ── SKILLS PREVIEW ── */
+        .skills-section {
+            padding: 80px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+        }
+        .skill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .skill-card {
+            background: white; border: 1px solid var(--p100);
+            border-radius: 14px; padding: 20px;
+            transition: all 0.3s;
+        }
+        .skill-card:hover {
+            border-color: var(--p300);
+            box-shadow: 0 6px 20px rgba(94,85,199,0.1);
+            transform: translateY(-3px);
+        }
+        .skill-icon { font-size: 22px; margin-bottom: 8px; }
+        .skill-name { font-size: 14px; font-weight: 500; color: var(--p900); }
+        .skill-sub { font-size: 12px; font-weight: 300; color: var(--gray-400); margin-top: 2px; }
+
+        /* ── LATEST NEWS PREVIEW ── */
+        .news-preview {
+            padding: 80px;
+            background: white;
+        }
+        .news-preview-header {
+            display: flex; justify-content: space-between; align-items: flex-end;
+            margin-bottom: 40px;
+        }
+        .news-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+        .news-card {
+            background: var(--gray-50); border: 1px solid var(--p100);
+            border-radius: 16px; overflow: hidden;
+            transition: all 0.3s;
+        }
+        .news-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 36px rgba(94,85,199,0.12);
+            border-color: var(--p200);
+        }
+        .news-thumb {
+            height: 160px;
+            background: linear-gradient(135deg, var(--p200), var(--p400));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px;
+        }
+        .news-body { padding: 20px; }
+        .news-tag {
+            font-size: 10px; font-weight: 500; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--p400);
+            background: var(--p50); padding: 3px 10px;
+            border-radius: 20px; display: inline-block;
+            margin-bottom: 10px;
+        }
+        .news-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px; font-weight: 600;
+            color: var(--p900); line-height: 1.3;
+            margin-bottom: 8px;
+        }
+        .news-excerpt { font-size: 13px; font-weight: 300; color: var(--gray-400); line-height: 1.7; }
+        .news-footer {
+            padding: 14px 20px;
+            border-top: 1px solid var(--p100);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .news-date { font-size: 11px; color: var(--gray-400); }
+        .news-link {
+            font-size: 12px; font-weight: 500; color: var(--p600);
+            text-decoration: none;
+            display: flex; align-items: center; gap: 4px;
+        }
+        .news-link:hover { color: var(--p800); }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding: 60px 32px 40px; text-align: center; }
+            .hero-visual { margin: 0 auto; }
+            .hero-btns { justify-content: center; }
+            .stats-strip { grid-template-columns: 1fr; }
+            .stat-item { border-right: none; border-bottom: 1px solid var(--p100); padding: 24px 32px; }
+            .skills-section { grid-template-columns: 1fr; padding: 48px 32px; gap: 40px; }
+            .news-preview { padding: 48px 32px; }
+            .news-cards { grid-template-columns: 1fr; }
+            .news-preview-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="index.html" class="nav-logo">Aurellia<span>.</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="page-wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <p class="hero-greeting">Welcome to my portfolio</p>
+            <h1 class="hero-name">Aurellia<br><em>Fricila Andita</em></h1>
+            <p class="hero-nim">NIM · 202432049</p>
+            <p class="hero-sub">Mahasiswa S1 Sistem Informasi yang antusias di bidang pemrograman web, desain UI, dan teknologi digital.</p>
+            <div class="hero-btns">
+                <a href="about.html" class="btn btn-primary">Tentang Saya</a>
+                <a href="contact.html" class="btn btn-outline">Hubungi Saya</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="avatar-wrap">
+                <div class="avatar-bg"></div>
+                <div class="avatar-photo">
+                    <!-- Ganti src dengan nama file foto kamu -->
+                    <img src="foto1.png" alt="Aurellia" onerror="this.parentElement.innerHTML='AFA'">
+                </div>
+                <div class="float-badge badge-1">🎓 Sistem Informasi</div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- SKILLS PREVIEW -->
+    <section class="skills-section">
+        <div>
+            <p class="section-label">Keahlian</p>
+            <h2 class="section-title">Apa yang bisa saya lakukan?</h2>
+            <p class="section-desc">Dari desain antarmuka hingga logika pemrograman, saya terus mengembangkan kemampuan di berbagai bidang teknologi.</p>
+            <br>
+            <a href="about.html" class="btn btn-outline">Lihat Selengkapnya →</a>
+        </div>
+        <div class="skill-grid">
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+                <div class="skill-name">HTML & CSS</div>
+                <div class="skill-sub">Struktur & Styling</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+                <div class="skill-name">JavaScript</div>
+                <div class="skill-sub">Interaktivitas</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <div class="skill-name">UI Design</div>
+                <div class="skill-sub">Figma & Canva</div>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">🗄️</div>
+                <div class="skill-name">Database</div>
+                <div class="skill-sub">MySQL & SQL</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LATEST NEWS PREVIEW -->
+    <section class="news-preview">
+        <div class="news-preview-header">
+            <div>
+                <p class="section-label">Terbaru</p>
+                <h2 class="section-title">Artikel Pilihan</h2>
+            </div>
+            <a href="news.html" class="btn btn-outline">Lihat Semua →</a>
+        </div>
+        <div class="news-cards">
+            <div class="news-card">
+                <div class="news-thumb">🤖</div>
+                <div class="news-body">
+                    <span class="news-tag">AI & ML</span>
+                    <h3 class="news-title">Mengenal AI Generatif dan Dampaknya di Dunia Web</h3>
+                    <p class="news-excerpt">AI generatif kini merambah dunia pengembangan web, dari pembuatan kode otomatis hingga desain antarmuka.</p>
+                </div>
+                <div class="news-footer">
+                    <span class="news-date"></span>
+                    <a href="news-detail.html?id=1" class="news-link">Read More →</a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-thumb">📱</div>
+                <div class="news-body">
+                    <span class="news-tag">Web Dev</span>
+                    <h3 class="news-title">CSS Grid vs Flexbox: Kapan Harus Menggunakan Mana?</h3>
+                    <p class="news-excerpt">Panduan lengkap memilih antara CSS Grid dan Flexbox untuk layout web yang lebih efisien dan responsif.</p>
+                </div>
+                <div class="news-footer">
+                    <span class="news-date"></span>
+                    <a href="news-detail.html?id=2" class="news-link">Read More →</a>
+                </div>
+            </div>
+            <div class="news-card">
+                <div class="news-thumb">🔒</div>
+                <div class="news-body">
+                    <span class="news-tag">Security</span>
+                    <h3 class="news-title">Keamanan Web Dasar yang Wajib Diketahui Developer</h3>
+                    <p class="news-excerpt">Dari XSS hingga SQL Injection, kenali ancaman keamanan web yang paling umum dan cara mencegahnya.</p>
+                </div>
+                <div class="news-footer">
+                    <span class="news-date"></span>
+                    <a href="news-detail.html?id=3" class="news-link">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <strong>Aurellia Fricila Andita</strong> &nbsp;·&nbsp; © 2026
+</footer>
+
+</body>
+</html>

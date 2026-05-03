@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News Detail — Aurellia Fricila Andita</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .back-bar {
+            padding: 28px 80px 0;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 13px; font-weight: 400; color: var(--p600);
+            text-decoration: none; transition: gap 0.2s;
+        }
+        .back-link:hover { gap: 12px; }
+
+        .article-wrap {
+            max-width: 780px; margin: 0 auto;
+            padding: 40px 40px 80px;
+        }
+
+        .article-tag {
+            font-size: 11px; font-weight: 500; letter-spacing: 2.5px;
+            text-transform: uppercase; color: var(--p600);
+            background: var(--p50); padding: 5px 14px;
+            border-radius: 20px; display: inline-block;
+            margin-bottom: 20px;
+        }
+        .article-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px; font-weight: 600;
+            color: var(--p900); line-height: 1.1;
+            margin-bottom: 16px;
+        }
+        .article-meta {
+            display: flex; gap: 20px; align-items: center;
+            font-size: 13px; font-weight: 300; color: var(--gray-400);
+            margin-bottom: 32px; padding-bottom: 24px;
+            border-bottom: 1px solid var(--p100);
+        }
+        .meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--p300); }
+
+        .article-cover {
+            width: 100%; height: 320px; border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 80px; margin-bottom: 40px;
+        }
+        .cover-1 { background: linear-gradient(135deg, #C4BEF8, #8C82EB); }
+        .cover-2 { background: linear-gradient(135deg, #BEE0F8, #6BA8E0); }
+        .cover-3 { background: linear-gradient(135deg, #F8BEE0, #E06BAA); }
+
+        .article-body h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px; font-weight: 600;
+            color: var(--p900); margin: 32px 0 12px;
+        }
+        .article-body p {
+            font-size: 15px; font-weight: 300;
+            color: var(--gray-700); line-height: 1.9;
+            margin-bottom: 20px;
+        }
+        .article-body ul {
+            margin: 0 0 20px 20px;
+        }
+        .article-body li {
+            font-size: 15px; font-weight: 300;
+            color: var(--gray-700); line-height: 1.9;
+            margin-bottom: 6px;
+        }
+        .highlight-box {
+            background: var(--p50); border-left: 4px solid var(--p400);
+            border-radius: 0 12px 12px 0;
+            padding: 20px 24px; margin: 28px 0;
+            font-size: 15px; font-style: italic;
+            color: var(--p800); line-height: 1.7;
+        }
+
+        /* ── RELATED ── */
+        .related-section {
+            margin-top: 60px; padding-top: 40px;
+            border-top: 1px solid var(--p100);
+        }
+        .related-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px; font-weight: 600;
+            color: var(--p900); margin-bottom: 24px;
+        }
+        .related-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .related-card {
+            background: white; border: 1px solid var(--p100);
+            border-radius: 14px; padding: 20px;
+            text-decoration: none; transition: all 0.3s;
+            display: block;
+        }
+        .related-card:hover {
+            border-color: var(--p300);
+            box-shadow: 0 6px 20px rgba(94,85,199,0.1);
+            transform: translateY(-3px);
+        }
+        .related-tag {
+            font-size: 10px; font-weight: 500; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--p400);
+            margin-bottom: 8px; display: block;
+        }
+        .related-title-text {
+            font-size: 14px; font-weight: 500;
+            color: var(--p900); line-height: 1.4;
+        }
+
+        @media (max-width: 768px) {
+            .back-bar { padding: 24px 24px 0; }
+            .article-wrap { padding: 28px 24px 60px; }
+            .article-title { font-size: 32px; }
+            .related-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="nav-logo">Aurellia<span>.</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="news.html" class="active">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="page-wrap">
+
+    <div class="back-bar">
+        <a href="news.html" class="back-link">← Kembali ke News</a>
+    </div>
+
+    <div class="article-wrap" id="articleContent">
+        <!-- Diisi oleh JavaScript berdasarkan ?id= di URL -->
+    </div>
+
+</div>
+
+<footer>
+    <strong>Aurellia Fricila Andita</strong> &nbsp;·&nbsp; © 2026
+</footer>
+
+<script>
+const articles = {
+    1: {
+        tag: "AI & ML",
+        title: "Mengenal AI Generatif dan Dampaknya di Dunia Web",
+        date: "12 April 2025",
+        readTime: "5 min baca",
+        coverClass: "cover-1",
+        coverEmoji: "🤖",
+        body: `
+            <p>Kecerdasan buatan generatif, atau yang lebih dikenal sebagai <em>Generative AI</em>, adalah salah satu terobosan teknologi paling signifikan dalam beberapa tahun terakhir. Teknologi ini mampu menghasilkan konten baru — mulai dari teks, gambar, hingga kode program — berdasarkan pola yang telah dipelajarinya dari data yang sangat besar.</p>
+
+            <h2>Apa itu AI Generatif?</h2>
+            <p>AI Generatif adalah sistem kecerdasan buatan yang dirancang untuk menghasilkan output baru dan orisinal. Berbeda dengan AI tradisional yang hanya mengklasifikasikan atau memprediksi, AI generatif dapat menciptakan sesuatu yang sebelumnya tidak ada. Model-model populer seperti GPT-4, Claude, dan Gemini adalah contoh nyata dari teknologi ini.</p>
+
+            <div class="highlight-box">"AI generatif bukan menggantikan developer, melainkan menjadi co-pilot yang mempercepat proses pengembangan secara dramatis."</div>
+
+            <h2>Dampaknya di Dunia Web Development</h2>
+            <p>Dunia web development menjadi salah satu bidang yang paling terdampak oleh revolusi AI generatif ini. Berikut beberapa dampak nyata yang sudah bisa dirasakan:</p>
+            <ul>
+                <li><strong>Code Generation:</strong> Tools seperti GitHub Copilot dan Cursor AI dapat menghasilkan baris kode secara otomatis, mempercepat proses coding hingga 50%.</li>
+                <li><strong>Desain UI Otomatis:</strong> AI kini bisa mengubah deskripsi teks menjadi desain antarmuka yang siap diimplementasikan.</li>
+                <li><strong>Testing Otomatis:</strong> AI dapat membuat test case secara otomatis berdasarkan kode yang sudah ada.</li>
+                <li><strong>Optimasi SEO:</strong> AI membantu menganalisis dan mengoptimalkan konten website untuk mesin pencari.</li>
+            </ul>
+
+            <h2>Tantangan yang Perlu Diperhatikan</h2>
+            <p>Meski menawarkan banyak keuntungan, adopsi AI generatif juga membawa tantangan tersendiri. Isu akurasi (AI bisa "halusinasi" atau memberikan informasi salah), keamanan data, dan ketergantungan berlebihan pada teknologi adalah hal-hal yang perlu diperhatikan oleh setiap developer.</p>
+
+            <p>Sebagai mahasiswa Sistem Informasi, memahami dan mampu memanfaatkan AI generatif dengan bijak adalah kompetensi yang akan sangat berharga di masa depan karir kita.</p>
+        `,
+        related: [
+            { id: 2, tag: "Web Dev", title: "CSS Grid vs Flexbox: Kapan Harus Menggunakan Mana?" },
+            { id: 3, tag: "Security", title: "Keamanan Web Dasar yang Wajib Diketahui Developer" }
+        ]
+    },
+    2: {
+        tag: "Web Dev",
+        title: "CSS Grid vs Flexbox: Kapan Harus Menggunakan Mana?",
+        date: "5 April 2025",
+        readTime: "4 min baca",
+        coverClass: "cover-2",
+        coverEmoji: "📐",
+        body: `
+            <p>Salah satu pertanyaan paling umum di kalangan developer web, terutama yang baru memulai, adalah: <em>kapan harus menggunakan CSS Grid dan kapan harus menggunakan Flexbox?</em> Keduanya adalah layout tools yang powerful, namun dirancang untuk tujuan yang berbeda.</p>
+
+            <h2>Mengenal Flexbox</h2>
+            <p>Flexbox (Flexible Box Layout) adalah sistem layout satu dimensi. Artinya, ia bekerja sangat baik untuk mengatur elemen dalam satu baris (row) atau satu kolom (column) sekaligus. Flexbox sangat cocok untuk:</p>
+            <ul>
+                <li>Navigasi bar horizontal atau vertikal</li>
+                <li>Centering elemen secara vertikal maupun horizontal</li>
+                <li>Distribusi ruang antar elemen dalam satu baris</li>
+                <li>Layout komponen kecil seperti card header, button group</li>
+            </ul>
+
+            <div class="highlight-box">"Gunakan Flexbox ketika kamu berpikir dalam satu dimensi — baris ATAU kolom. Gunakan Grid ketika kamu butuh keduanya sekaligus."</div>
+
+            <h2>Mengenal CSS Grid</h2>
+            <p>CSS Grid adalah sistem layout dua dimensi. Grid memungkinkan kita mengontrol layout secara bersamaan di sumbu horizontal (kolom) dan vertikal (baris). CSS Grid sangat ideal untuk:</p>
+            <ul>
+                <li>Layout halaman utama website</li>
+                <li>Gallery foto atau product cards</li>
+                <li>Dashboard dengan berbagai widget</li>
+                <li>Layout kompleks yang membutuhkan alignment di dua arah</li>
+            </ul>
+
+            <h2>Kesimpulan: Gunakan Keduanya!</h2>
+            <p>Kenyataannya, Grid dan Flexbox bukan kompetitor — mereka saling melengkapi. Dalam satu halaman web, sangat wajar dan bahkan dianjurkan untuk menggunakan Grid untuk layout keseluruhan halaman, dan Flexbox untuk mengatur komponen-komponen di dalamnya.</p>
+
+            <p>Kunci utamanya: <strong>Grid untuk layout makro, Flexbox untuk layout mikro.</strong></p>
+        `,
+        related: [
+            { id: 1, tag: "AI & ML", title: "Mengenal AI Generatif dan Dampaknya di Dunia Web" },
+            { id: 3, tag: "Security", title: "Keamanan Web Dasar yang Wajib Diketahui Developer" }
+        ]
+    },
+    3: {
+        tag: "Security",
+        title: "Keamanan Web Dasar yang Wajib Diketahui Developer",
+        date: "28 Maret 2025",
+        readTime: "6 min baca",
+        coverClass: "cover-3",
+        coverEmoji: "🔒",
+        body: `
+            <p>Keamanan web seringkali dianggap sebagai tanggung jawab tim khusus atau ditangani belakangan setelah fitur selesai. Padahal, mindset ini sangat berbahaya. Sebagai developer, memahami dasar-dasar keamanan web adalah kewajiban, bukan pilihan.</p>
+
+            <h2>1. Cross-Site Scripting (XSS)</h2>
+            <p>XSS adalah serangan di mana penyerang menyuntikkan skrip berbahaya ke dalam halaman web yang kemudian dieksekusi di browser pengguna lain. Serangan ini bisa digunakan untuk mencuri cookie, session token, atau data sensitif lainnya.</p>
+            <p><strong>Cara mencegah:</strong> Selalu validasi dan sanitasi input pengguna. Gunakan Content Security Policy (CSP). Escape output HTML dengan benar.</p>
+
+            <div class="highlight-box">"Jangan pernah percaya input dari pengguna. Validasi di client-side saja tidak cukup — selalu validasi juga di server-side."</div>
+
+            <h2>2. SQL Injection</h2>
+            <p>SQL Injection terjadi ketika penyerang menyisipkan query SQL berbahaya melalui input form untuk memanipulasi database. Serangan ini bisa menyebabkan kebocoran data, penghapusan tabel, hingga pengambilalihan database.</p>
+            <ul>
+                <li>Gunakan Prepared Statements atau Parameterized Queries</li>
+                <li>Gunakan ORM (Object Relational Mapping)</li>
+                <li>Batasi hak akses akun database</li>
+            </ul>
+
+            <h2>3. HTTPS dan SSL/TLS</h2>
+            <p>Selalu gunakan HTTPS untuk mengenkripsi komunikasi antara browser dan server. Data yang dikirim melalui HTTP biasa bisa dengan mudah disadap (man-in-the-middle attack). Di era modern, menggunakan HTTPS adalah standar minimum yang harus dipenuhi setiap website.</p>
+
+            <h2>Penutup</h2>
+            <p>Keamanan adalah proses berkelanjutan, bukan tujuan akhir. Selalu update dependensi, pantau laporan keamanan terbaru, dan jadikan security awareness sebagai bagian dari kultur pengembangan sehari-hari.</p>
+        `,
+        related: [
+            { id: 1, tag: "AI & ML", title: "Mengenal AI Generatif dan Dampaknya di Dunia Web" },
+            { id: 2, tag: "Web Dev", title: "CSS Grid vs Flexbox: Kapan Harus Menggunakan Mana?" }
+        ]
+    }
+};
+
+function renderArticle() {
+    const params = new URLSearchParams(window.location.search);
+    const id = parseInt(params.get('id')) || 1;
+    const article = articles[id] || articles[1];
+    const container = document.getElementById('articleContent');
+
+    container.innerHTML = `
+        <span class="article-tag">${article.tag}</span>
+        <h1 class="article-title">${article.title}</h1>
+        <div class="article-meta">
+            <span>Aurellia Fricila Andita</span>
+            <div class="meta-dot"></div>
+            <span>${article.date}</span>
+            <div class="meta-dot"></div>
+            <span>${article.readTime}</span>
+        </div>
+        <div class="article-cover ${article.coverClass}">${article.coverEmoji}</div>
+        <div class="article-body">${article.body}</div>
+        <div class="related-section">
+            <h3 class="related-title">Artikel Lainnya</h3>
+            <div class="related-grid">
+                ${article.related.map(r => `
+                    <a href="news-detail.html?id=${r.id}" class="related-card">
+                        <span class="related-tag">${r.tag}</span>
+                        <div class="related-title-text">${r.title}</div>
+                    </a>
+                `).join('')}
+            </div>
+        </div>
+    `;
+
+    document.title = article.title + ' — Aurellia';
+}
+
+renderArticle();
+</script>
+
+</body>
+</html>

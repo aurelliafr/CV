@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News — Aurellia Fricila Andita</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, var(--p900) 0%, var(--p800) 100%);
+            padding: 72px 80px 60px;
+            position: relative; overflow: hidden;
+        }
+        .page-hero::after {
+            content: '';
+            position: absolute; bottom: -60px; right: -60px;
+            width: 280px; height: 280px; border-radius: 50%;
+            background: rgba(140,130,235,0.15);
+        }
+        .page-hero-label {
+            font-size: 11px; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--p300); margin-bottom: 12px;
+        }
+        .page-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px; font-weight: 600;
+            color: white; line-height: 1.1;
+        }
+        .page-hero p {
+            font-size: 15px; font-weight: 300;
+            color: var(--p200); margin-top: 12px; max-width: 480px;
+        }
+
+        /* ── FILTER TAGS ── */
+        .filter-bar {
+            padding: 32px 80px 0;
+            display: flex; gap: 10px; flex-wrap: wrap;
+        }
+        .filter-tag {
+            padding: 8px 20px; border-radius: 30px;
+            font-size: 13px; font-weight: 400;
+            cursor: pointer; border: 1.5px solid var(--p200);
+            color: var(--gray-700); background: white;
+            transition: all 0.2s;
+        }
+        .filter-tag:hover, .filter-tag.active {
+            background: var(--p600); color: white; border-color: var(--p600);
+        }
+
+        /* ── NEWS GRID ── */
+        .news-grid-section { padding: 40px 80px 80px; }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+        .news-card {
+            background: white; border: 1px solid var(--p100);
+            border-radius: 18px; overflow: hidden;
+            transition: all 0.3s; display: flex; flex-direction: column;
+        }
+        .news-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 48px rgba(94,85,199,0.14);
+            border-color: var(--p200);
+        }
+        .news-thumb {
+            height: 200px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 56px; position: relative; overflow: hidden;
+        }
+        .thumb-1 { background: linear-gradient(135deg, #C4BEF8, #8C82EB); }
+        .thumb-2 { background: linear-gradient(135deg, #BEE0F8, #6BA8E0); }
+        .thumb-3 { background: linear-gradient(135deg, #F8BEE0, #E06BAA); }
+
+        .news-body { padding: 24px; flex: 1; }
+        .news-tag {
+            font-size: 10px; font-weight: 500; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--p600);
+            background: var(--p50); padding: 4px 12px;
+            border-radius: 20px; display: inline-block;
+            margin-bottom: 12px;
+        }
+        .news-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px; font-weight: 600;
+            color: var(--p900); line-height: 1.3;
+            margin-bottom: 10px;
+        }
+        .news-excerpt {
+            font-size: 13px; font-weight: 300;
+            color: var(--gray-400); line-height: 1.75;
+        }
+        .news-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--p50);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .news-meta { font-size: 11px; color: var(--gray-400); }
+        .read-more-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--p600); color: white;
+            padding: 8px 18px; border-radius: 20px;
+            font-size: 12px; font-weight: 500;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+        .read-more-btn:hover {
+            background: var(--p800);
+            transform: translateX(2px);
+        }
+
+        @media (max-width: 900px) {
+            .page-hero { padding: 60px 32px 48px; }
+            .filter-bar { padding: 28px 32px 0; }
+            .news-grid-section { padding: 32px 32px 60px; }
+            .news-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="nav-logo">Aurellia<span>.</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="news.html" class="active">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="page-wrap">
+
+    <div class="page-hero">
+        <p class="page-hero-label">Artikel & Berita</p>
+        <h1>News</h1>
+        <p>Kumpulan artikel seputar teknologi, web development, dan dunia digital.</p>
+    </div>
+
+
+
+    <!-- NEWS GRID -->
+    <section class="news-grid-section">
+        <div class="news-grid">
+
+            <!-- Card 1 -->
+            <div class="news-card">
+                <div class="news-thumb thumb-1">🤖</div>
+                <div class="news-body">
+                    <span class="news-tag">AI & ML</span>
+                    <h3 class="news-title">Mengenal AI Generatif dan Dampaknya di Dunia Web</h3>
+                    <p class="news-excerpt">AI generatif kini merambah dunia pengembangan web, dari pembuatan kode otomatis hingga desain antarmuka yang adaptif. Pelajari bagaimana teknologi ini mengubah cara kita membangun website.</p>
+                </div>
+                <div class="news-footer">
+                    <span class="news-meta"></span>
+                    <a href="news-detail.html?id=1" class="read-more-btn">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="news-card">
+                <div class="news-thumb thumb-2">📐</div>
+                <div class="news-body">
+                    <span class="news-tag">Web Dev</span>
+                    <h3 class="news-title">CSS Grid vs Flexbox: Kapan Harus Menggunakan Mana?</h3>
+                    <p class="news-excerpt">Panduan lengkap memilih antara CSS Grid dan Flexbox untuk layout web yang lebih efisien dan responsif. Dua tools powerful ini punya keunggulan masing-masing yang perlu dipahami.</p>
+                </div>
+                <div class="news-footer">
+                    <span class="news-meta"></span>
+                    <a href="news-detail.html?id=2" class="read-more-btn">Read More →</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="news-card">
+                <div class="news-thumb thumb-3">🔒</div>
+                <div class="news-body">
+                    <span class="news-tag">Security</span>
+                    <h3 class="news-title">Keamanan Web Dasar yang Wajib Diketahui Developer</h3>
+                    <p class="news-excerpt">Dari XSS hingga SQL Injection, kenali ancaman keamanan web yang paling umum dan cara mencegahnya sejak dini. Keamanan bukan afterthought, tapi harus dibangun dari awal.</p>
+                </div>
+                <div class="news-footer">
+                    <span class="news-meta"></span>
+                    <a href="news-detail.html?id=3" class="read-more-btn">Read More →</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <strong>Aurellia Fricila Andita</strong> &nbsp;·&nbsp; © 2026
+</footer>
+
+<script>
+    // Filter buttons toggle
+    document.querySelectorAll('.filter-tag').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>

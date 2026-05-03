@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Aurellia Fricila Andita</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ── PAGE HERO ── */
+        .page-hero {
+            background: linear-gradient(135deg, var(--p900) 0%, var(--p800) 100%);
+            padding: 72px 80px 60px;
+            position: relative; overflow: hidden;
+        }
+        .page-hero::after {
+            content: '';
+            position: absolute; bottom: -60px; right: -60px;
+            width: 280px; height: 280px; border-radius: 50%;
+            background: rgba(140,130,235,0.15);
+        }
+        .page-hero-label {
+            font-size: 11px; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: var(--p300); margin-bottom: 12px;
+        }
+        .page-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 52px; font-weight: 600;
+            color: white; line-height: 1.1;
+        }
+
+        /* ── PROFILE SECTION ── */
+        .profile-section {
+            padding: 72px 80px;
+            display: grid; grid-template-columns: 280px 1fr;
+            gap: 72px; align-items: start;
+        }
+        .profile-photo-wrap { position: relative; }
+        .profile-photo {
+            width: 100%; aspect-ratio: 1;
+            border-radius: 24px;
+            background: linear-gradient(135deg, var(--p200), var(--p400));
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px; font-weight: 600; color: white;
+            overflow: hidden;
+        }
+        .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .profile-info-card {
+            background: white; border: 1px solid var(--p100);
+            border-radius: 16px; padding: 20px;
+            margin-top: 16px;
+        }
+        .info-row {
+            display: flex; justify-content: space-between;
+            padding: 10px 0; border-bottom: 1px solid var(--p50);
+            font-size: 13px;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-key { color: var(--gray-400); font-weight: 300; }
+        .info-val { color: var(--p900); font-weight: 500; text-align: right; }
+
+        .profile-right h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px; font-weight: 600;
+            color: var(--p900); margin-bottom: 6px;
+        }
+        .profile-role {
+            font-size: 14px; color: var(--p400);
+            font-weight: 400; letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+        .profile-bio {
+            font-size: 15px; font-weight: 300;
+            color: var(--gray-700); line-height: 1.85;
+            margin-bottom: 32px;
+        }
+
+        /* ── SKILLS DETAILED ── */
+        .skills-section {
+            padding: 0 80px 72px;
+        }
+        .skills-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 32px; }
+        .skill-row { margin-bottom: 6px; }
+        .skill-top { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+        .skill-name-text { font-weight: 500; color: var(--p900); }
+        .skill-pct { font-weight: 300; color: var(--p400); }
+        .skill-bar { height: 6px; background: var(--p100); border-radius: 10px; overflow: hidden; }
+        .skill-fill { height: 100%; background: linear-gradient(90deg, var(--p400), var(--p600)); border-radius: 10px; transition: width 1s ease; }
+
+        /* ── EDUCATION & EXPERIENCE ── */
+        .timeline-section {
+            padding: 0 80px 72px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+        }
+        .tl-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px; font-weight: 600;
+            color: var(--p900); margin-bottom: 28px;
+            padding-bottom: 12px; border-bottom: 1.5px solid var(--p200);
+        }
+        .tl-item {
+            padding-left: 20px;
+            border-left: 2px solid var(--p200);
+            margin-bottom: 28px; position: relative;
+        }
+        .tl-item::before {
+            content: '';
+            position: absolute; left: -5px; top: 8px;
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--p400);
+        }
+        .tl-period {
+            font-size: 11px; font-weight: 500; color: white;
+            background: var(--p400); padding: 2px 10px;
+            border-radius: 20px; display: inline-block;
+            margin-bottom: 6px;
+        }
+        .tl-name { font-size: 15px; font-weight: 500; color: var(--p900); margin-bottom: 2px; }
+        .tl-place { font-size: 13px; font-weight: 300; color: var(--p400); }
+
+        @media (max-width: 900px) {
+            .page-hero { padding: 60px 32px 48px; }
+            .profile-section { grid-template-columns: 1fr; padding: 48px 32px; gap: 40px; }
+            .profile-photo { width: 200px; }
+            .skills-section, .timeline-section { padding: 0 32px 48px; }
+            .skills-grid, .timeline-section { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="index.html" class="nav-logo">Aurellia<span>.</span></a>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="page-wrap">
+
+    <div class="page-hero">
+        <p class="page-hero-label">Tentang Saya</p>
+        <h1>About Me</h1>
+    </div>
+
+    <!-- PROFILE -->
+    <section class="profile-section">
+        <div class="profile-photo-wrap">
+            <div class="profile-photo">
+                <img src="foto.png" alt="Aurellia" onerror="this.parentElement.innerHTML='AFA'">
+            </div>
+            <div class="profile-info-card">
+                <div class="info-row">
+                    <span class="info-key">NIM</span>
+                    <span class="info-val">202432049</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Jurusan</span>
+                    <span class="info-val">S1 Sistem Informasi</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Universitas</span>
+                    <span class="info-val">Institut Teknologi PLN</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Angkatan</span>
+                    <span class="info-val">2024</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-key">Kota</span>
+                    <span class="info-val">Jakarta</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-right">
+            <h2>Aurellia Fricila Andita</h2>
+            <p class="profile-role">Mahasiswa S1 Sistem Informasi</p>
+            <p class="profile-bio">
+                Halo! saya Aurellia, mahasiswa aktif S1 Sistem Informasi yang memiliki ketertarikan mendalam di bidang pemrograman web dan desain antarmuka pengguna. Saya percaya bahwa teknologi yang baik bukan hanya soal fungsi, tapi juga soal pengalaman pengguna yang menyenangkan.<br><br>
+                Saat ini saya aktif mengikuti perkuliahan sambil mengembangkan kemampuan di bidang front-end development. Selain kuliah, saya juga aktif di UKM Korps Musik sebagai bentuk keseimbangan antara akademik dan organisasi.
+            </p>
+            <a href="contact.html" class="btn btn-primary">Hubungi Saya</a>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills-section">
+        <p class="section-label">Kemampuan</p>
+        <h2 class="section-title">Keahlian Teknis</h2>
+        <div class="skills-grid">
+            <div>
+                <div class="skill-row">
+                    <div class="skill-top"><span class="skill-name-text">HTML & CSS</span><span class="skill-pct">80%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+                </div>
+                <br>
+                <div class="skill-row">
+                    <div class="skill-top"><span class="skill-name-text">JavaScript</span><span class="skill-pct">60%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+                </div>
+                <br>
+                <div class="skill-row">
+                    <div class="skill-top"><span class="skill-name-text">UI/UX Design</span><span class="skill-pct">70%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+                </div>
+            </div>
+            <div>
+                <div class="skill-row">
+                    <div class="skill-top"><span class="skill-name-text">Python</span><span class="skill-pct">65%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+                </div>
+                <br>
+                <div class="skill-row">
+                    <div class="skill-top"><span class="skill-name-text">MySQL / Database</span><span class="skill-pct">60%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+                </div>
+                <br>
+                <div class="skill-row">
+                    <div class="skill-top"><span class="skill-name-text">Figma</span><span class="skill-pct">68%</span></div>
+                    <div class="skill-bar"><div class="skill-fill" style="width:68%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section">
+        <div>
+            <h3 class="tl-title">Pendidikan</h3>
+            <div class="tl-item">
+                <span class="tl-period">2024 – Sekarang</span>
+                <div class="tl-name">S1 Sistem Informasi</div>
+                <div class="tl-place">Institut Teknologi PLN</div>
+            </div>
+            <div class="tl-item">
+                <span class="tl-period">2021 – 2024</span>
+                <div class="tl-name">SMA Negeri 10 Palembang</div>
+                <div class="tl-place">Palembang · Jurusan IPA</div>
+            </div>
+        </div>
+        <div>
+            <h3 class="tl-title">Organisasi & Proyek</h3>
+            <div class="tl-item">
+                <span class="tl-period">2024 – Sekarang</span>
+                <div class="tl-name">Anggota UKM Korps Musik</div>
+                <div class="tl-place">Institut Teknologi PLN</div>
+            </div>
+            <div class="tl-item">
+                <span class="tl-period">2026</span>
+                <div class="tl-name">Proyek Laporan Web — Pemrograman Web B</div>
+                <div class="tl-place">Mata Kuliah Pemrograman Web</div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <strong>Aurellia Fricila Andita</strong> &nbsp;·&nbsp; © 2026
+</footer>
+
+</body>
+</html>
